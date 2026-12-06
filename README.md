@@ -11,8 +11,10 @@ Kept in sync with the claude.ai design system for OpenFab
 |---|---|---|
 | `tokens/tokens.json`, `tokens/tokens.css` | the Trame tokens (`room`, `ink`, `accent-text`, `wall`, ...), themes `openfab-light` / `openfab-dark` (Syntonie and Politype themes ride along: one Trame) | surfaces that import tokens directly (forms, landing) |
 | `tokens/fonts/` | Atkinson Hyperlegible 400/400i/700, Spectral 700 (SIL OFL 1.1) | the skin, through each image's `fonts/skin/` mount |
-| `skins/kit/skin.css` | the same look mapped onto solid-kit's slots | every image built on solid-kit |
+| `skins/kit/skin.css` | OpenFab (`openfab-*`) mapped onto solid-kit's slots | the pad (`pad/`), later OpenFab's other images built on solid-kit |
+| `skins/syntonie/skin.css` | Syntonie (`syntonie-*`) mapped onto solid-kit's slots | the pod server pod.syntonie.be (`pods/`) |
 | `pad/` | what the collective pad ([solid-pad](https://github.com/nicolasdb/solid-pad)) mounts: `compose.override.yml` | `/srv/pad-<collective>` |
+| `pods/` | what the pod server pod.syntonie.be (solid-css-overlay) mounts: `compose.override.yml` (the Syntonie skin and its fonts); `README.md` gives the `.env` lines | `/srv/syntonie-pods` |
 
 ## The rules
 
@@ -52,4 +54,5 @@ system "Trame Trinity" and the canvas "Trame Syntonie, OpenFab, Politype".
 
 - Syne Mono (etymology), and its licence.
 - `--err` (form errors) is used here but not yet in the artifact's `tokens.json`.
-- `pods/`, `backoffice/`: OpenFab's pods and backoffice still show the kit's default look.
+- `pods/welcome/`: Syntonie's own welcome page for pod.syntonie.be.
+- `backoffice/`: the Syntonie backoffice still shows the kit's default look.
