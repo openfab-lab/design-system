@@ -12,4 +12,6 @@ reader: the pod server, pod.syntonie.be (`../../pods/`). Check it with solid-pad
 - Corners square where the image reads radius from the skin. The pods keep 2-4px: solid-css-overlay
   sets `--radius-*` in its `main.css`, after the skin (to ask for as a slot). Fonts: `../../tokens/fonts/`, mounted by each image at `fonts/skin/`.
 
-Open: the wall and the dot motif have no kit slot. Asked for, not overridden (ADR 011).
+The wall, the dot motif and the etymology font (Syne Mono) are **optional slots** at the end of
+`skin.css` (proposed 2026-12-06), read by solid-ui pages only; see ../kit/README.md. Whether
+solid-kit adopts them as kit slots is still open (ADR 011).

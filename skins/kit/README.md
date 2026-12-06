@@ -10,4 +10,8 @@ the pods and the backoffice. Check it with solid-kit's `npm run audit -- --skin 
 - Corners square everywhere.
 - Fonts: `../../tokens/fonts/`, mounted by each image at `fonts/skin/` beside its styles.
 
-Open: the wall (dark left band on desktop) has no kit slot. Asked for, not overridden (ADR 011).
+The wall (dark left band on desktop), the room's grid motif and the etymology font (Syne Mono)
+are **optional slots** at the end of `skin.css` (proposed 2026-12-06): `--wall`, `--wall-ink`,
+`--wall-label`, `--wall-width`, `--motif`, `--motif-size`, `--font-etymology`. solid-kit's
+core.css and stock Solid CSS don't read them, so the pad and the pods look the same; solid-ui pages
+read them, with plain fallbacks. Whether solid-kit adopts them as kit slots is still open (ADR 011).

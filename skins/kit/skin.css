@@ -10,8 +10,9 @@
  *   #DA291C is 3.8:1: never text, never a control outline.
  * - Corners square everywhere (Trame: "angles droits partout").
  * - Display: Spectral bold (titles). Body and headings: Atkinson Hyperlegible. Mono: system,
- *   Syne Mono is for etymology only and has no slot.
- * - The wall (dark left band on desktop) has no kit slot: asked for, not overridden (ADR 011).
+ *   Syne Mono is for etymology only: optional slot --font-etymology, at the end.
+ * - The wall (dark left band on desktop) and the grid motif: optional slots at the end, not kit
+ *   slots (ADR 011: asked for, not overridden).
  * - Not mapped: state-*, green.
  */
 
@@ -58,6 +59,9 @@
 
 /* ---- Dark: openfab-dark ---- */
 :root[data-theme="dark"] {
+  --wall: #0e1a28;        /* optional slot, see the end of this file */
+  --wall-ink: #c8d8e8;
+  --wall-label: #8aa6c2;
   --surface:          #0c1520; /* room */
   --surface-elevated: #132033;
   --surface-recessed: #08101a;
@@ -83,6 +87,9 @@
 
 /* ---- High contrast: text 7:1 or more, lines 3:1 or more ---- */
 :root[data-theme="contrast"] {
+  --wall: #0e1a28;        /* optional slot, see the end of this file */
+  --wall-ink: #ffffff;
+  --wall-label: #c8d8e8;    /* wall-ink: wall-label is under 7:1 on the wall */
   --surface:          #f7fbff;
   --surface-elevated: #ffffff;
   --surface-recessed: #e9eff5;
@@ -104,4 +111,25 @@
   --danger-soft: #f9ecea;
   --code-bg: #e9eff5;
   color-scheme: light;
+}
+
+/* ---- Optional slots: the wall, the room's motif, the etymology font (proposed 2026-12-06) ----
+ * Not read by solid-kit's core.css nor by stock Solid CSS: a page that uses them (solid-ui) falls
+ * back to plain surfaces without them. Values from ../../tokens/tokens.css, theme openfab-*.
+ * Contrast: no motif (a pattern behind text costs contrast). */
+@font-face { font-family: "Syne Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/skin/syne-mono-400.ttf") format("truetype"); }
+:root {
+  --font-etymology: "Syne Mono", ui-monospace, monospace;
+  --wall-width: 236px;
+  --wall: #0e1a28;        /* wall */
+  --wall-ink: #c8d8e8;    /* wall-ink */
+  --wall-label: #8aa6c2;  /* wall-label */
+  --motif: linear-gradient(rgba(45, 106, 159, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(45, 106, 159, 0.13) 1px, transparent 1px); /* grid, openfab-light */
+  --motif-size: 60px 60px;
+}
+:root[data-theme="dark"] {
+  --motif: linear-gradient(rgba(200, 216, 232, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(200, 216, 232, 0.08) 1px, transparent 1px); /* grid, openfab-dark */
+}
+:root[data-theme="contrast"] {
+  --motif: none;
 }
