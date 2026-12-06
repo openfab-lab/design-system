@@ -14,10 +14,10 @@
  * - Corners square (Trame: "angles droits partout") where the image reads radius from the skin.
  *   solid-css-overlay 7.3.0-12 sets --radius-* (2-4px) in its main.css, loaded after this file, so
  *   the pods keep those until radius becomes a skin slot there (asked for, not overridden).
- * - Display: Spectral bold (titles). Body and headings: Atkinson Hyperlegible. Mono: system,
- *   Syne Mono is for etymology only and has no slot.
- * - The wall (dark left band on desktop) and the dot motif have no kit slot: asked for, not
- *   overridden (ADR 011).
+ * - Display: Spectral bold (titles). Body and headings: Atkinson Hyperlegible. Mono: system.
+ *   Syne Mono is for etymology only: optional slot --font-etymology, at the end.
+ * - The wall (dark left band on desktop) and the dot motif: optional slots at the end, not kit
+ *   slots (ADR 011: asked for, not overridden).
  * - Not mapped: state-*, green.
  */
 
@@ -64,6 +64,9 @@
 
 /* ---- Dark: syntonie-dark ---- */
 :root[data-theme="dark"] {
+  --wall: #0b0e12;        /* optional slot, see the end of this file */
+  --wall-ink: #e8eaed;
+  --wall-label: #8a98a6;
   --surface:          #0f1216; /* room */
   --surface-elevated: #171b21;
   --surface-recessed: #0b0e12; /* wall */
@@ -89,6 +92,9 @@
 
 /* ---- High contrast: text 7:1 or more, lines 3:1 or more ---- */
 :root[data-theme="contrast"] {
+  --wall: #0b0e12;        /* optional slot, see the end of this file */
+  --wall-ink: #ffffff;
+  --wall-label: #e8eaed;    /* wall-ink: wall-label is under 7:1 on the wall */
   --surface:          #faf8f4;
   --surface-elevated: #ffffff;
   --surface-recessed: #f1ede5;
@@ -110,4 +116,25 @@
   --danger-soft: #f9ecea;
   --code-bg: #f1ede5;
   color-scheme: light;
+}
+
+/* ---- Optional slots: the wall, the room's motif, the etymology font (proposed 2026-12-06) ----
+ * Not read by solid-kit's core.css nor by stock Solid CSS: a page that uses them (solid-ui) falls
+ * back to plain surfaces without them. Values from ../../tokens/tokens.css, theme syntonie-*.
+ * Contrast: no motif (a pattern behind text costs contrast). */
+@font-face { font-family: "Syne Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/skin/syne-mono-400.ttf") format("truetype"); }
+:root {
+  --font-etymology: "Syne Mono", ui-monospace, monospace;
+  --wall-width: 236px;
+  --wall: #0b0e12;        /* wall */
+  --wall-ink: #e8eaed;    /* wall-ink */
+  --wall-label: #8a98a6;  /* wall-label */
+  --motif: radial-gradient(rgba(90, 70, 50, 0.22) 1.4px, transparent 1.8px); /* dot #5a463238, syntonie-light */
+  --motif-size: 60px 60px;
+}
+:root[data-theme="dark"] {
+  --motif: radial-gradient(rgba(180, 200, 216, 0.15) 1.4px, transparent 1.8px); /* dot #b4c8d826, syntonie-dark */
+}
+:root[data-theme="contrast"] {
+  --motif: none;
 }
