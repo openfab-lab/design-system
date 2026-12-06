@@ -9,7 +9,7 @@ Kept in sync with the claude.ai design system for OpenFab
 
 | Path | What | Who reads it |
 |---|---|---|
-| `tokens/tokens.css` | the Trame tokens (`room`, `ink`, `accent-text`, `wall`, ...), themes `openfab-light` / `openfab-dark` (Syntonie and Politype themes ride along: one Trame) | surfaces that import tokens directly (forms, landing) |
+| `tokens/tokens.json`, `tokens/tokens.css` | the Trame tokens (`room`, `ink`, `accent-text`, `wall`, ...), themes `openfab-light` / `openfab-dark` (Syntonie and Politype themes ride along: one Trame) | surfaces that import tokens directly (forms, landing) |
 | `tokens/fonts/` | Atkinson Hyperlegible 400/400i/700, Spectral 700 (SIL OFL 1.1) | the skin, through each image's `fonts/skin/` mount |
 | `skins/kit/skin.css` | the same look mapped onto solid-kit's slots | every image built on solid-kit |
 | `pad/` | what the collective pad ([solid-pad](https://github.com/nicolasdb/solid-pad)) mounts: `compose.override.yml` | `/srv/pad-<collective>` |
@@ -35,6 +35,13 @@ override says which lines). **A change of look** is a commit here, then `git pul
 `/srv/openfab-design-system` and `docker compose up -d --force-recreate` in each function's
 folder. No image is rebuilt.
 
+## Sync with the artifact
+
+`tokens/tokens.json` is the artifact's `project/ds/trame-trinity/tokens.json`, byte for byte.
+`tokens/tokens.css` is its `project/trame-tokens.css`, plus the `@font-face` rules and `--err`.
+Last compared 2026-12-06 (artifact version `1796489402-4ff2`): every colour equal; the artifact
+added the spacing tokens (`space-xs`, `space-s`, `u3`, `u4`) and `radius-none`.
+
 ## Where it came from
 
 `tokens/` was taken on 2026-12-05 from `openfab-lab/syntonie`
@@ -43,5 +50,6 @@ system "Trame Trinity" and the canvas "Trame Syntonie, OpenFab, Politype".
 
 ## Not here yet
 
-- The OFL licence files beside the woff2.
+- Syne Mono (etymology), and its licence.
+- `--err` (form errors) is used here but not yet in the artifact's `tokens.json`.
 - `pods/`, `backoffice/`: OpenFab's pods and backoffice still show the kit's default look.
