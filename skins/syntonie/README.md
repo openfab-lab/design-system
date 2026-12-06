@@ -9,6 +9,7 @@ reader: the pod server, pod.syntonie.be (`../../pods/`). Check it with solid-pad
 - Accent is `accent-text` #A85508 (5.0:1 on room), not the brand orange #E8831A (2.6:1: never text,
   never a control outline). In the dark theme the orange itself is the accent text.
 - Warn is ochre, so it does not read as the accent.
-- Corners square everywhere. Fonts: `../../tokens/fonts/`, mounted by each image at `fonts/skin/`.
+- Corners square where the image reads radius from the skin. The pods keep 2-4px: solid-css-overlay
+  sets `--radius-*` in its `main.css`, after the skin (to ask for as a slot). Fonts: `../../tokens/fonts/`, mounted by each image at `fonts/skin/`.
 
 Open: the wall and the dot motif have no kit slot. Asked for, not overridden (ADR 011).

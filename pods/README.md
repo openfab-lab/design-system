@@ -6,7 +6,7 @@ generic "pod" skin on pod.syntonie.be (solid-css-overlay 7.3.0-12). Same pattern
 
 ## Turning it on
 
-In `/srv/syntonie-pods/instance-template/.env`, replace the `COMPOSE_FILE` line and add
+Once this is on `main` (the VPS checkout tracks `main`). In `/srv/syntonie-pods/instance-template/.env`, replace the `COMPOSE_FILE` line and add
 `DESIGN_SYSTEM` (the Oxigraph override already there stays):
 
 ```sh
@@ -18,10 +18,11 @@ Then:
 
 ```sh
 sudo git -C /srv/openfab-design-system pull
+test -f /srv/openfab-design-system/skins/syntonie/skin.css &&
 cd /srv/syntonie-pods/instance-template && docker compose up -d --force-recreate css
 ```
 
-The checkout belongs to root, hence `sudo` for the pull. `--force-recreate` because a plain
+Pull before `up`: a missing skin.css would be mounted as an empty directory, which means no skin at all. The checkout belongs to root, hence `sudo` for the pull. `--force-recreate` because a plain
 `up -d` keeps the container and the files from before. CSS takes about two minutes to listen again
 (healthcheck `start_period: 180s`). Undo: put the old `COMPOSE_FILE` line back and run the same
 `up` command.

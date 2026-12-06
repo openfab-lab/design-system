@@ -11,7 +11,9 @@
  *   orange #E8831A is 2.6:1 on room: never text, never a control outline in Daylight. In the dark
  *   theme accent-text IS the orange (#E8831A on #0f1216).
  * - warn is ochre, not orange: the orange is the accent here.
- * - Corners square everywhere (Trame: "angles droits partout").
+ * - Corners square (Trame: "angles droits partout") where the image reads radius from the skin.
+ *   solid-css-overlay 7.3.0-12 sets --radius-* (2-4px) in its main.css, loaded after this file, so
+ *   the pods keep those until radius becomes a skin slot there (asked for, not overridden).
  * - Display: Spectral bold (titles). Body and headings: Atkinson Hyperlegible. Mono: system,
  *   Syne Mono is for etymology only and has no slot.
  * - The wall (dark left band on desktop) and the dot motif have no kit slot: asked for, not
