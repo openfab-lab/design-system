@@ -1,0 +1,107 @@
+/*
+ * skin.css — OpenFab (Trame Syntonie, theme openfab-*) on solid-kit's slots.
+ *
+ * Source of every value: ../../tokens/tokens.css, theme openfab-light / openfab-dark, by name in
+ * the comment. Hex because the kit's audit reads hex and rgb only.
+ * Check: solid-pad `npm run audit -- <this file>` (or solid-kit `npm run audit -- --skin`).
+ *
+ * Choices:
+ * - accent = accent-text #B81F14 (OpenFab red darkened for text, 6.2:1 on room). The brand red
+ *   #DA291C is 3.8:1: never text, never a control outline.
+ * - Corners square everywhere (Trame: "angles droits partout").
+ * - Display: Spectral bold (titles). Body and headings: Atkinson Hyperlegible. Mono: system,
+ *   Syne Mono is for etymology only and has no slot.
+ * - The wall (dark left band on desktop) has no kit slot: asked for, not overridden (ADR 011).
+ * - Not mapped: state-*, green.
+ */
+
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/skin/atkinson-400.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/skin/atkinson-400i.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/skin/atkinson-700.woff2") format("woff2"); }
+@font-face { font-family: Spectral; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/skin/spectral-700.woff2") format("woff2"); }
+
+:root {
+  --font-display: Spectral, Georgia, serif;
+  --font-heading: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-body:    "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, monospace;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --border-width: 1px;
+}
+
+/* ---- Daylight (default): openfab-light ---- */
+:root {
+  --surface:          #f7fbff; /* room */
+  --surface-elevated: #ffffff;
+  --surface-recessed: #e9eff5; /* room, one step toward the .pen workshop grey #d8dfe6 */
+  --text-primary:   #0c1520;   /* ink */
+  --text-secondary: #1a2535;   /* ink-2 */
+  --text-tertiary:  #4a5568;   /* ink-3 */
+  --border:         #d8dce1;   /* rule (#0c152022 over room) */
+  --border-subtle:  #e6eaef;
+  --border-control: #6b7787;
+  --selection:      rgba(45, 106, 159, 0.18); /* link as a wash */
+  --accent:          #b81f14;  /* accent-text */
+  --accent-contrast: #ffffff;
+  --accent-soft:     #fbeceb;
+  --accent-line:     #e8b4af;
+  --warn:      #8a5200;
+  --warn-soft: #fdf5e6;
+  --warn-line: #e3c9a3;
+  --danger:      #a8321f;      /* err */
+  --danger-soft: #f9ecea;
+  --code-bg: #e9eff5;
+  color-scheme: light;
+}
+
+/* ---- Dark: openfab-dark ---- */
+:root[data-theme="dark"] {
+  --surface:          #0c1520; /* room */
+  --surface-elevated: #132033;
+  --surface-recessed: #08101a;
+  --text-primary:   #e8eaed;   /* ink */
+  --text-secondary: #c8d8e8;   /* ink-2 */
+  --text-tertiary:  #94a3b2;   /* ink-3 */
+  --border:         #2c3644;
+  --border-subtle:  #1d2733;
+  --border-control: #7d8a99;
+  --selection:      rgba(106, 154, 191, 0.25);
+  --accent:          #f0675c;  /* accent-text (dark) */
+  --accent-contrast: #0c1520;
+  --accent-soft:     rgba(240, 103, 92, 0.14);
+  --accent-line:     rgba(240, 103, 92, 0.4);
+  --warn:      #d99a55;
+  --warn-soft: rgba(217, 154, 85, 0.13);
+  --warn-line: rgba(217, 154, 85, 0.35);
+  --danger:      #f0675c;
+  --danger-soft: rgba(240, 103, 92, 0.13);
+  --code-bg: #08101a;
+  color-scheme: dark;
+}
+
+/* ---- High contrast: text 7:1 or more, lines 3:1 or more ---- */
+:root[data-theme="contrast"] {
+  --surface:          #f7fbff;
+  --surface-elevated: #ffffff;
+  --surface-recessed: #e9eff5;
+  --text-primary:   #0c1520;
+  --text-secondary: #0c1520;
+  --text-tertiary:  #1a2535;
+  --border:         #4a5568;
+  --border-subtle:  #6b7787;
+  --border-control: #0c1520;
+  --selection:      rgba(45, 106, 159, 0.3);
+  --accent:          #8c140b;
+  --accent-contrast: #ffffff;
+  --accent-soft:     #fbeceb;
+  --accent-line:     #8c140b;
+  --warn:      #5c3700;
+  --warn-soft: #fdf5e6;
+  --warn-line: #8a5200;
+  --danger:      #7a2018;
+  --danger-soft: #f9ecea;
+  --code-bg: #e9eff5;
+  color-scheme: light;
+}

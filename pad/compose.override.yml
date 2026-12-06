@@ -1,0 +1,13 @@
+# OpenFab's look on solid-pad (nicolasdb/solid-pad, solid-kit ADR 011). The image ships a default
+# skin; only this vertical's skin.css and fonts are mounted. Loaded by /srv/pad-<collective>/.env:
+#   COMPOSE_FILE=compose.yml:/srv/openfab-design-system/pad/compose.override.yml
+#   DESIGN_SYSTEM=/srv/openfab-design-system
+# Paths go through ${DESIGN_SYSTEM}: Compose resolves relative paths from the first compose file's
+# folder, not from this file's. A change is a commit here, then `git pull` in
+# /srv/openfab-design-system and `docker compose up -d --force-recreate` in /srv/pad-<collective>/.
+services:
+  pad:
+    volumes:
+      - ${DESIGN_SYSTEM:?set DESIGN_SYSTEM in .env}/skins/kit/skin.css:/opt/etherpad-lite/src/static/skins/solid-pad/styles/skin.css:ro
+      # The skin's url("../fonts/skin/<file>") resolves to .../solid-pad/fonts/skin/ from styles/skin.css.
+      - ${DESIGN_SYSTEM:?set DESIGN_SYSTEM in .env}/tokens/fonts:/opt/etherpad-lite/src/static/skins/solid-pad/fonts/skin:ro
